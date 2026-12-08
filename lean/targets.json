@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-083404-560E-YaqubiMirzavaziriDesignatedSummandsConjecture62",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $k\\ge 1$, let $B_k(m)$ count the ordered $k$-tuples of partitions of total size $m$ in which every part is odd and one occurrence of each part size present in each component is designated. Prove that the largest power of two dividing all terms with integer $n\\ge 0$ in the progression $B_k(4n+3)$ is\n\n$$\n\\begin{cases}\n4, & k\\equiv 1\\pmod{8},\\\\\n8, & k\\equiv 6\\pmod{8},\\\\\n2^{v_2(B_k(3))}, & k\\bmod 8\\notin\\{1,6\\}.\n\\end{cases}\n$$\n\nHere $v_2(a)$ is the exponent of $2$ in the positive integer $a$.",
+          "title": "Yaqubi–Mirzavaziri Conjecture 6.2 on the exact common power of two for odd-part designated tuples",
+          "value": "The classification determines precisely when the first term controls common two-adic divisibility and gives the exact common power in both exceptional classes."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 1$，令 $B_k(m)$ 为总大小为 $m$ 的有序 $k$ 元标记分拆组数。各分量的部件均为奇数，每种出现的部件大小在该分量中恰有一个部件被标记。对每个整数 $n\\ge 0$ 取一项 $B_k(4n+3)$。证明全列的最大公共二幂为\n\n$$\n\\begin{cases}\n4, & k\\equiv 1\\pmod{8},\\\\\n8, & k\\equiv 6\\pmod{8},\\\\\n2^{v_2(B_k(3))}, & k\\bmod 8\\notin\\{1,6\\}.\n\\end{cases}\n$$\n\n其中 $v_2(a)$ 是因子 $2$ 在正整数 $a$ 中的指数。",
+          "title": "Yaqubi–Mirzavaziri 猜想 6.2 的奇部件标记分拆元组最大公共二幂",
+          "value": "该分类判定何时由首项决定全列的二幂整除性，并给出两个例外剩余类的精确公共二幂。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel Yaqubi",
+          "Madjid Mirzavaziri"
+        ],
+        "locator": "§6, Conjecture 6.2, printed p. 19. The count is defined in §2, Definition 2.1, printed p. 2.",
+        "path": "README.md",
+        "prior_credit": "Daniel Yaqubi and Madjid Mirzavaziri posed the full conjecture. Their Theorem 4.5(a) gives the common divisor 4 for k ≡ 1 (mod 8), 4.5(b) gives the common divisor 8 for k ≡ 6 (mod 8), and 4.5(c) proves the first term is odd for k ≡ 3 (mod 4). Their Theorem 4.6 gives the exact common power 8 throughout the class k ≡ 6 (mod 8). Theorem 4.3 supplies further divisibility bounds. The deduction accompanying this registration combines the source results with a degree-seven witness for k ≡ 9 (mod 16). Hao Xiao's Theorem 1 proves the neighboring Conjectures 6.3 and 6.4.",
+        "revision": "e82891bb5e1e5ea30a53c046b86fbf3e588d1db5",
+        "sha256": "9f525ea7041956f7993d6e09f5246a46d88feb571c72ee23d7da270143cc3716"
+      },
+      "state": "preparing",
+      "target_digest": "be90e8260efc59d7a97e2a8922652bd3e422f1739a80575ee997cda97f7257cf"
+    }
+  }
 }
