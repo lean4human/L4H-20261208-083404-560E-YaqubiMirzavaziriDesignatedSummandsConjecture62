@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The parameters include k = 1, n = 0 and e = 0. The first two weights in the progression are 3 and 7. Tuple components may be empty.",
+      "clause": "odd-marked-components",
+      "conclusion": "The dependent function keeps all independent occurrence choices.",
+      "definitions": "The multiset carries the multiplicity of each positive part size. A block of j equal rows contributes j possible marks.",
+      "dependencies": "The frozen definitions use Mathlib Nat.Partition, finitely supported size vectors, natural cardinality and padicValNat at prime 2. The local elaboration uses Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "Only odd part sizes are allowed. A component of size zero has a unique empty marking.",
+      "nonvacuity": "Place the one-part partition (4n+3), with its unique occurrence marked, in coordinate zero and fill the other coordinates with empty partitions. This witnesses a positive count for every admissible k and n, in particular B_k(3) > 0.",
+      "quantifiers": "For each component and each present size there is one occurrence choice.",
+      "scope_and_credit": "The abstract and Section 2 restrict the designated partitions counted by B_k to odd parts. https://arxiv.org/html/2611.05623v2#S2.Thmtheorem1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The parameters include k = 1, n = 0 and e = 0. The first two weights in the progression are 3 and 7. Tuple components may be empty.",
+      "clause": "ordered-tuples",
+      "conclusion": "The carrier retains the position of each component. Its Nat.card counts the tuples.",
+      "definitions": "The finsupp antidiagonal imposes the total weight and restricts the support to range k.",
+      "dependencies": "The frozen definitions use Mathlib Nat.Partition, finitely supported size vectors, natural cardinality and padicValNat at prime 2. The local elaboration uses Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "Each component must have its prescribed size and all parts odd.",
+      "nonvacuity": "Place the one-part partition (4n+3), with its unique occurrence marked, in coordinate zero and fill the other coordinates with empty partitions. This witnesses a positive count for every admissible k and n, in particular B_k(3) > 0.",
+      "quantifiers": "Each size vector gives exactly k indexed positions, including positions of weight zero.",
+      "scope_and_credit": "Definition 2.1 raises the one-component series G to its kth power. https://arxiv.org/html/2611.05623v2#S2.Thmtheorem1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The parameters include k = 1, n = 0 and e = 0. The first two weights in the progression are 3 and 7. Tuple components may be empty.",
+      "clause": "whole-progression",
+      "conclusion": "The equivalence requires divisibility at the claimed exponent and its failure at the next exponent, which supplies a witness term.",
+      "definitions": "The progression starts at B_k(3). The carrier is finite, with natural-valued count.",
+      "dependencies": "The frozen definitions use Mathlib Nat.Partition, finitely supported size vectors, natural cardinality and padicValNat at prime 2. The local elaboration uses Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "Every positive tuple length is included, and exponent zero tests the universally valid divisor 1.",
+      "nonvacuity": "Place the one-part partition (4n+3), with its unique occurrence marked, in coordinate zero and fill the other coordinates with empty partitions. This witnesses a positive count for every admissible k and n, in particular B_k(3) > 0.",
+      "quantifiers": "k is a positive integer and n runs over all natural numbers. Divisibility is tested for every natural exponent e.",
+      "scope_and_credit": "Daniel Yaqubi and Madjid Mirzavaziri, arXiv:2611.05623v2, Conjecture 6.2, p. 19. Section 2 and Definition 2.1, p. 2, define the odd-part marked tuples. https://arxiv.org/html/2611.05623v2#S6.Thmtheorem2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The parameters include k = 1, n = 0 and e = 0. The first two weights in the progression are 3 and 7. Tuple components may be empty.",
+      "clause": "exact-power",
+      "conclusion": "The admissible exponents form the interval ending at 2 for k ≡ 1 mod 8, at 3 for k ≡ 6 mod 8, and at v₂(B_k(3)) in the six other residue classes.",
+      "definitions": "At the positive first count, padicValNat 2 is its usual two-adic exponent.",
+      "dependencies": "The frozen definitions use Mathlib Nat.Partition, finitely supported size vectors, natural cardinality and padicValNat at prime 2. The local elaboration uses Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "Both exceptional classes are modulo eight. The default branch covers each of the six other classes.",
+      "nonvacuity": "Place the one-part partition (4n+3), with its unique occurrence marked, in coordinate zero and fill the other coordinates with empty partitions. This witnesses a positive count for every admissible k and n, in particular B_k(3) > 0.",
+      "quantifiers": "Every k > 0 falls into exactly one branch, with all exponents e tested against that branch.",
+      "scope_and_credit": "The original paper proves exactness in class 6 mod 8 in Theorem 4.6 and gives the class 1 lower bound in Theorem 4.5(a). https://arxiv.org/html/2611.05623v2#S6.Thmtheorem2",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "24ebb6823945f75a31c8c2206daf6751d693fe1366db91b39d4af28f90ee4a5a",
+  "repository": "lean4human/L4H-20261208-083404-560E-YaqubiMirzavaziriDesignatedSummandsConjecture62",
+  "reviewer_operation": "site-review-gSdu_h_JJa9THu_mpYOc4NitseL32bTwr9hOBV6QMzU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The abstract and Section 2 fix the ordered odd-part model and the marking multiplicities. Conjecture 6.2 specifies all positive tuple lengths and the three exact-power branches for the full progression. The v1 and v2 conjecture text agrees. The frozen bilingual publication and fixed Lean statement encode the same ranges and answer, with exactness expressed by the reverse implication. The author and source anchor agree with the paper.",
+  "source_digest": "9f525ea7041956f7993d6e09f5246a46d88feb571c72ee23d7da270143cc3716",
+  "target_id": "proposition"
+}

@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "every part is odd and one occurrence of each part size present in each component is designated",
+      "id": "odd-marked-components",
+      "lean_fragment": "Σ p : {p : m.Partition // ∀ d ∈ p.parts, Odd d},\n    (d : p.1.parts.toFinset) → Fin (p.1.parts.count d.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the ordered $k$-tuples of partitions of total size $m$",
+      "id": "ordered-tuples",
+      "lean_fragment": "Σ sizes : (Finset.range k).finsuppAntidiag m,\n    (i : Finset.range k) → YaqubiMirzavaziri62.OddMarkedPartition (sizes.1 i.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "all terms with integer $n\\ge 0$ in the progression $B_k(4n+3)$",
+      "id": "whole-progression",
+      "lean_fragment": "∀ k : ℕ, 0 < k → ∀ e : ℕ,\n    (∀ n : ℕ, 2 ^ e ∣ YaqubiMirzavaziri62.B k (4 * n + 3)) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "4, & k\\equiv 1\\pmod{8},\\\\\n8, & k\\equiv 6\\pmod{8},\\\\\n2^{v_2(B_k(3))}, & k\\bmod 8\\notin\\{1,6\\}.",
+      "id": "exact-power",
+      "lean_fragment": "e ≤ (if k % 8 = 1 then 2\n           else if k % 8 = 6 then 3\n           else padicValNat 2 (YaqubiMirzavaziri62.B k 3))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e82891bb5e1e5ea30a53c046b86fbf3e588d1db5",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target gives the exact range of common two-power exponents for every positive tuple length in the odd-part model.",
+      "credit": "Daniel Yaqubi and Madjid Mirzavaziri posed Conjecture 6.2 and proved the congruences cited in Theorems 4.3, 4.5 and 4.6. The accompanying written deduction includes the degree-seven sharpness calculation for k ≡ 9 mod 16. Hao Xiao’s later note addresses Conjectures 6.3 and 6.4. https://arxiv.org/html/2611.05623v2#S6.Thmtheorem2",
+      "motivation": "The first term gives an upper bound on the power of two common to the progression. Conjecture 6.2 identifies when that bound gives the exact answer and specifies two exceptional residue classes.",
+      "statement": "For each integer $k\\ge 1$, let $B_k(m)$ count the ordered $k$-tuples of partitions of total size $m$ in which every part is odd and one occurrence of each part size present in each component is designated. Prove that the largest power of two dividing all terms with integer $n\\ge 0$ in the progression $B_k(4n+3)$ is\n\n$$\n\\begin{cases}\n4, & k\\equiv 1\\pmod{8},\\\\\n8, & k\\equiv 6\\pmod{8},\\\\\n2^{v_2(B_k(3))}, & k\\bmod 8\\notin\\{1,6\\}.\n\\end{cases}\n$$\n\nHere $v_2(a)$ is the exponent of $2$ in the positive integer $a$.",
+      "title": "Yaqubi–Mirzavaziri Conjecture 6.2 on the exact common power of two for odd-part designated tuples"
+    },
+    "zh": {
+      "contribution": "冻结目标刻画奇部件标记分拆中，对每个正元组长度整除全列的二幂指数范围。",
+      "credit": "Daniel Yaqubi 与 Madjid Mirzavaziri 提出猜想 6.2，并证明定理 4.3、4.5 和 4.6 的相关结论。随附书面推导给出 k 模 16 余 9 时的七次项取等计算。Hao Xiao 的后续论文解答猜想 6.3 和 6.4。https://arxiv.org/html/2611.05623v2#S6.Thmtheorem2",
+      "motivation": "首项给出全列最大公共二幂的上界。猜想 6.2 判定何时该上界给出精确答案，并指定两个例外剩余类。",
+      "statement": "对每个整数 $k\\ge 1$，令 $B_k(m)$ 为总大小为 $m$ 的有序 $k$ 元标记分拆组数。各分量的部件均为奇数，每种出现的部件大小在该分量中恰有一个部件被标记。对每个整数 $n\\ge 0$ 取一项 $B_k(4n+3)$。证明全列的最大公共二幂为\n\n$$\n\\begin{cases}\n4, & k\\equiv 1\\pmod{8},\\\\\n8, & k\\equiv 6\\pmod{8},\\\\\n2^{v_2(B_k(3))}, & k\\bmod 8\\notin\\{1,6\\}.\n\\end{cases}\n$$\n\n其中 $v_2(a)$ 是因子 $2$ 在正整数 $a$ 中的指数。",
+      "title": "Yaqubi–Mirzavaziri 猜想 6.2 的奇部件标记分拆元组最大公共二幂"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-083404-560E-YaqubiMirzavaziriDesignatedSummandsConjecture62",
+  "review_scope": {
+    "boundary_cases": "The parameters include k = 1, n = 0 and e = 0. The first two weights in the progression are 3 and 7. Tuple components may be empty.",
+    "correspondence": {
+      "conclusion": "The admissible exponents form the interval ending at 2 for k ≡ 1 mod 8, at 3 for k ≡ 6 mod 8, and at v₂(B_k(3)) in the six other residue classes.",
+      "correspondence": "The counting product of Section 2 counts exactly the independent occurrence choices, and taking its kth power counts the ordered tuple carrier with the stated weight. The exponent equivalence expresses the exact largest common power.",
+      "definitions": "OddMarkedPartition pairs a partition into odd parts with one independent finite occurrence choice per present size. OddMarkedTuple is indexed by an ordered size vector supported on range k with sum m. B is its finite cardinality.",
+      "hypotheses": "k is a positive integer and n runs over all natural numbers. Divisibility is tested for every natural exponent e.",
+      "reviewer": "site-review-gSdu_h_JJa9THu_mpYOc4NitseL32bTwr9hOBV6QMzU",
+      "scope": "The full conjecture includes all residue classes and all indices in the progression. Conjecture 6.1 treats unrestricted partitions. Conjectures 6.3 and 6.4 treat powers of three, and Problem 6.5 asks for a statistic.",
+      "source_statement": "Daniel Yaqubi and Madjid Mirzavaziri, arXiv:2611.05623v2, Conjecture 6.2, p. 19. Section 2 and Definition 2.1, p. 2, define the odd-part marked tuples. https://arxiv.org/html/2611.05623v2#S6.Thmtheorem2"
+    },
+    "dependencies": "The frozen definitions use Mathlib Nat.Partition, finitely supported size vectors, natural cardinality and padicValNat at prime 2. The local elaboration uses Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "Natural component sizes, positive natural k, natural n and e, and finite marked odd-part tuples.",
+    "nonvacuity": "Place the one-part partition (4n+3), with its unique occurrence marked, in coordinate zero and fill the other coordinates with empty partitions. This witnesses a positive count for every admissible k and n, in particular B_k(3) > 0.",
+    "preparer": "site-publication-e82891bb5e1e5ea30a53c046b86fbf3e588d1db5",
+    "reviewer": "site-review-gSdu_h_JJa9THu_mpYOc4NitseL32bTwr9hOBV6QMzU",
+    "source_sha256": "9f525ea7041956f7993d6e09f5246a46d88feb571c72ee23d7da270143cc3716",
+    "target_digest": "be90e8260efc59d7a97e2a8922652bd3e422f1739a80575ee997cda97f7257cf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Yaqubi",
+      "Madjid Mirzavaziri"
+    ],
+    "locator": "§6, Conjecture 6.2, printed p. 19. The count is defined in §2, Definition 2.1, printed p. 2.",
+    "path": "README.md",
+    "prior_credit": "Daniel Yaqubi and Madjid Mirzavaziri posed the full conjecture. Their Theorem 4.5(a) gives the common divisor 4 for k ≡ 1 (mod 8), 4.5(b) gives the common divisor 8 for k ≡ 6 (mod 8), and 4.5(c) proves the first term is odd for k ≡ 3 (mod 4). Their Theorem 4.6 gives the exact common power 8 throughout the class k ≡ 6 (mod 8). Theorem 4.3 supplies further divisibility bounds. The deduction accompanying this registration combines the source results with a degree-seven witness for k ≡ 9 (mod 16). Hao Xiao's Theorem 1 proves the neighboring Conjectures 6.3 and 6.4.",
+    "revision": "e82891bb5e1e5ea30a53c046b86fbf3e588d1db5",
+    "sha256": "9f525ea7041956f7993d6e09f5246a46d88feb571c72ee23d7da270143cc3716"
+  },
+  "source_digest": "9f525ea7041956f7993d6e09f5246a46d88feb571c72ee23d7da270143cc3716",
+  "sources": {
+    "README.md": {
+      "sha256": "9f525ea7041956f7993d6e09f5246a46d88feb571c72ee23d7da270143cc3716"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Enumerative.Partition.GenFun\nimport Mathlib.NumberTheory.Padics.PadicVal.Basic\nimport Mathlib.SetTheory.Cardinal.Finite\n\n/- The marked partition and tuple types adapt TrureTuring's Apache-2.0\n   DesignatedSummands.lean at 83f09341cbb0bcc9a12ebf34cc5329ef751faf20\n   by restricting every component to odd parts. -/\n\n/-- A partition of `m` into odd parts, with one occurrence designated per part size. -/\ndef YaqubiMirzavaziri62.OddMarkedPartition (m : ℕ) :=\n  Σ p : {p : m.Partition // ∀ d ∈ p.parts, Odd d},\n    (d : p.1.parts.toFinset) → Fin (p.1.parts.count d.1)\n\n/-- An ordered tuple of `k` odd marked partitions of total size `m`. -/\ndef YaqubiMirzavaziri62.OddMarkedTuple (k m : ℕ) :=\n  Σ sizes : (Finset.range k).finsuppAntidiag m,\n    (i : Finset.range k) → YaqubiMirzavaziri62.OddMarkedPartition (sizes.1 i.1)\n\n/-- The count `B_k(m)` in Definition 2.1. -/\nnoncomputable def YaqubiMirzavaziri62.B (k m : ℕ) : ℕ :=\n  Nat.card (YaqubiMirzavaziri62.OddMarkedTuple k m)\n\n/-- Yaqubi–Mirzavaziri, arXiv:2611.05623v2, Conjecture 6.2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 0 < k → ∀ e : ℕ,\n    (∀ n : ℕ, 2 ^ e ∣ YaqubiMirzavaziri62.B k (4 * n + 3)) ↔\n      e ≤ (if k % 8 = 1 then 2\n           else if k % 8 = 6 then 3\n           else padicValNat 2 (YaqubiMirzavaziri62.B k 3))\n",
+    "state": "preparing",
+    "target_digest": "be90e8260efc59d7a97e2a8922652bd3e422f1739a80575ee997cda97f7257cf"
+  },
+  "target_id": "proposition"
+}
