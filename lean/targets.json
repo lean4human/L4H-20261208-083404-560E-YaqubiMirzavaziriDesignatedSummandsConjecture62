@@ -24,6 +24,30 @@
           "value": "该分类判定何时由首项决定全列的二幂整除性，并给出两个例外剩余类的精确公共二幂。"
         }
       },
+      "review": {
+        "boundary_cases": "The parameters include k = 1, n = 0 and e = 0. The first two weights in the progression are 3 and 7. Tuple components may be empty.",
+        "correspondence": {
+          "conclusion": "The admissible exponents form the interval ending at 2 for k ≡ 1 mod 8, at 3 for k ≡ 6 mod 8, and at v₂(B_k(3)) in the six other residue classes.",
+          "correspondence": "The counting product of Section 2 counts exactly the independent occurrence choices, and taking its kth power counts the ordered tuple carrier with the stated weight. The exponent equivalence expresses the exact largest common power.",
+          "definitions": "OddMarkedPartition pairs a partition into odd parts with one independent finite occurrence choice per present size. OddMarkedTuple is indexed by an ordered size vector supported on range k with sum m. B is its finite cardinality.",
+          "hypotheses": "k is a positive integer and n runs over all natural numbers. Divisibility is tested for every natural exponent e.",
+          "reviewer": "site-review-gSdu_h_JJa9THu_mpYOc4NitseL32bTwr9hOBV6QMzU",
+          "scope": "The full conjecture includes all residue classes and all indices in the progression. Conjecture 6.1 treats unrestricted partitions. Conjectures 6.3 and 6.4 treat powers of three, and Problem 6.5 asks for a statistic.",
+          "source_statement": "Daniel Yaqubi and Madjid Mirzavaziri, arXiv:2611.05623v2, Conjecture 6.2, p. 19. Section 2 and Definition 2.1, p. 2, define the odd-part marked tuples. https://arxiv.org/html/2611.05623v2#S6.Thmtheorem2"
+        },
+        "dependencies": "The frozen definitions use Mathlib Nat.Partition, finitely supported size vectors, natural cardinality and padicValNat at prime 2. The local elaboration uses Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+        "domains": "Natural component sizes, positive natural k, natural n and e, and finite marked odd-part tuples.",
+        "evidence": {
+          "audit_sha256": "a6c3510d7491558dc1573797d644054e458e3faad9f73c6609e007fbd4292ac6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "24ebb6823945f75a31c8c2206daf6751d693fe1366db91b39d4af28f90ee4a5a"
+        },
+        "nonvacuity": "Place the one-part partition (4n+3), with its unique occurrence marked, in coordinate zero and fill the other coordinates with empty partitions. This witnesses a positive count for every admissible k and n, in particular B_k(3) > 0.",
+        "preparer": "site-publication-e82891bb5e1e5ea30a53c046b86fbf3e588d1db5",
+        "reviewer": "site-review-gSdu_h_JJa9THu_mpYOc4NitseL32bTwr9hOBV6QMzU",
+        "source_sha256": "9f525ea7041956f7993d6e09f5246a46d88feb571c72ee23d7da270143cc3716",
+        "target_digest": "be90e8260efc59d7a97e2a8922652bd3e422f1739a80575ee997cda97f7257cf"
+      },
       "source": {
         "authors": [
           "Daniel Yaqubi",
@@ -35,7 +59,7 @@
         "revision": "e82891bb5e1e5ea30a53c046b86fbf3e588d1db5",
         "sha256": "9f525ea7041956f7993d6e09f5246a46d88feb571c72ee23d7da270143cc3716"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "be90e8260efc59d7a97e2a8922652bd3e422f1739a80575ee997cda97f7257cf"
     }
   }
